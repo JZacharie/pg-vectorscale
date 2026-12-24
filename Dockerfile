@@ -1,5 +1,5 @@
 # --- Étape 1 : Construction ---
-FROM ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie AS builder
+FROM ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie AS builder
 
 USER root
 
@@ -41,11 +41,11 @@ RUN cd /tmp/pgvectorscale/pgvectorscale \
     && ls -la /usr/share/postgresql/18/extension/ | grep -i vector
 
 # --- Étape 2 : Image Finale ---
-FROM ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie
+FROM ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
 
 USER root
 
-# Récupération de pgvectorscale (pgvector 0.8.6 est déjà inclus dans 18.6-system-trixie)
+# Récupération de pgvectorscale (pgvector est déjà inclus dans 18.7-system-trixie)
 COPY --from=builder /usr/lib/postgresql/18/lib/vectorscale*.so /usr/lib/postgresql/18/lib/
 COPY --from=builder /usr/share/postgresql/18/extension/vectorscale* /usr/share/postgresql/18/extension/
 
